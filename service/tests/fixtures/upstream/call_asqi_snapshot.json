@@ -1,0 +1,22 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "asqi_snapshot",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "time=65.24\nsensor PhotoEye2 blocked=False\r\nmotor  Line3 on=True fwd=True\r\nsensor Line3.PE1 blocked=False\r\nsensor Line3.PE1.Controller blocked=False\r\nsensor Line3.PE1.Controller.Lamp blocked=False\r\nmotor  MazeParent.SolvedPathParent.Conveyors_11_10 on=True fwd=True\r\nmotor  MazeParent.SolvedPathParent.Conveyors_9_11 on=True fwd=True\r\nmotor  MazeParent.SolvedPathParent.Conveyors_11_11 on=True fwd=True\r\nmotor  MazeParent.SolvedPathParent.Conveyors_9_12 on=True fwd=True\r\nmotor  MazeParent.SolvedPathParent.Conveyors_10_11 on=True fwd=True\r\nmotor  InfeedB on=True fwd=False\r\nsensor InfeedB.PE1 blocked=False\r\nsensor InfeedB.PE1.Controller blocked=False\r\nsensor InfeedB.PE1.Controller.Lamp blocked=False\r\nmotor  Line1 on=True fwd=True\r\nsensor Line1.PE1 blocked=False\r\nsensor Line1.PE1.Controller blocked=False\r\nsensor Line1.PE1.Controller.Lamp blocked=False\r\nmotor  Line2 on=True fwd=True\r\nsensor Line2.PE1 blocked=False\r\nsensor Line2.PE1.Controller blocked=False\r\nsensor Line2.PE1.Controller.Lamp blocked=False\r\nsensor PhotoEye1 blocked=False\r\nmotor  SB1 on=True fwd=True\r\nsensor SB1.PE1 blocked=False\r\nsensor SB1.PE1.Controller blocked=False\r\nsensor SB1.PE1.Controller.Lamp blocked=False\r\nsensor LoadCreator1.CongestionZone blocked=False\r\nmotor  Line0 on=True fwd=True\r\nsensor Line0.PE1 blocked=False\r\nsensor Line0.PE1.Controller blocked=False\r\nsensor Line0.PE1.Controller.Lamp blocked=False\r\nmotor  Line4 on=True fwd=True\r\nsensor Line4.PE1 blocked=False\r\nsensor Line4.PE1.Controller blocked=False\r\nsensor Line4.PE1.Controller.Lamp blocked=False\r\nsensor Box1 blocked=False\r\nmotor  SB3 on=True fwd=True\r\n"
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

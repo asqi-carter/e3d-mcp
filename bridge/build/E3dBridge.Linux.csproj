@@ -1,0 +1,23 @@
+<!-- Linux compile gate for the in-app bridge. Emulate3D compiles the real
+     project itself (Demo3D.targets, net10.0-windows); this file only proves the
+     source compiles against the same reference assemblies (.localfeed/ref,
+     private, copied from the Emulate3D host's install). E3D_REF_DIR overrides the location. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <OutputType>Library</OutputType>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <NoWarn>CA1416</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(BridgeSrc)/*.cs" />
+    <Reference Include="$(E3D_REF_DIR)/*.dll"><Private>False</Private></Reference>
+  </ItemGroup>
+</Project>

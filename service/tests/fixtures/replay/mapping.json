@@ -1,0 +1,14 @@
+{
+  "time_column": "timestamp",
+  "step_s": 1,
+  "signals": [
+    {"column": "parts_in", "kind": "delta", "scale": 60, "offset": 0, "first": 0,
+     "targets": [{"visual": "Source1", "property": "ReleaseRate"}]},
+    {"column": "parts_out", "kind": "rising", "when_true": 0.5, "when_false": 0,
+     "targets": [{"visual": "Belt1", "property": "Speed"}]},
+    {"column": "line_state", "kind": "lookup", "table": {"1": "Starting", "2": "Running", "3": "Stopped"},
+     "targets": [{"visual": "StateLabel", "property": "Text"}]},
+    {"column": "line_state", "kind": "lookup", "table": {"1": "Yellow", "2": "Green", "3": "Red"},
+     "targets": [{"visual": "Lamp1", "property": "Color"}]}
+  ]
+}

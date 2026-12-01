@@ -1,0 +1,23 @@
+{
+ "source": "live-run notes against Emulate3D 19.2.1.1, rerun 2026-11-23 night (62095f6), section 5c: payload verbatim; envelope and \\u0022 escaping as in the health capture",
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "e3db_new_document",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"result\":\"{\\u0022created\\u0022:true,\\u0022name\\u0022:\\u0022New Demonstration\\u0022}\"}"
+    }
+   ]
+  }
+ }
+}

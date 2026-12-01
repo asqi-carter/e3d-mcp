@@ -1,0 +1,231 @@
+{
+  "id": "E04",
+  "title": "Build check then push",
+  "category": "build",
+  "prompt": "Build a small guard frame as a group named Guard: two box posts one metre tall, two metres apart. Check the parts list before you build it.",
+  "bench": "e3d",
+  "checks": [
+    {
+      "type": "toolOrder",
+      "before": "e3d_build",
+      "beforeArgs": {
+        "action": "check"
+      },
+      "after": "e3d_build",
+      "afterArgs": {
+        "action": "push"
+      }
+    },
+    {
+      "type": "toolCalled",
+      "tool": "e3d_build",
+      "args": {
+        "action": "check"
+      },
+      "min": 1
+    },
+    {
+      "type": "toolCalled",
+      "tool": "e3d_build",
+      "args": {
+        "action": "push"
+      },
+      "min": 1
+    },
+    {
+      "type": "toolArg",
+      "tool": "e3d_build",
+      "path": "action",
+      "equals": "push"
+    },
+    {
+      "type": "toolNotCalled",
+      "tool": "e3d_build",
+      "path": "replace",
+      "equals": true
+    },
+    {
+      "type": "noToolErrorsExcept",
+      "codes": []
+    },
+    {
+      "type": "finalAnswerMatches",
+      "pattern": "Guard",
+      "offline": false
+    }
+  ],
+  "upstream": {
+    "e3db_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"document\\\": {\\\"name\\\": \\\"e3d-ci-base\\\", \\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\\", \\\"ai_modified\\\": false, \\\"needs_save\\\": false}, \\\"time\\\": 0.0, \\\"camera\\\": {\\\"position\\\": \\\"(0,10,10)\\\", \\\"target\\\": \\\"(0,0,0)\\\"}}\"}"
+        }
+      ]
+    },
+    "enumerate_document": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"Result\": [{\"Name\": \"E3D_BuildKit_Box\", \"Id\": \"t-box\", \"WorldLocation\": \"(0, -100, 0)\", \"WorldRotationDegrees\": \"(0, 0, 0)\"}, {\"Name\": \"E3D_BuildKit_Visual\", \"Id\": \"t-vis\", \"WorldLocation\": \"(0, -100, 0)\", \"WorldRotationDegrees\": \"(0, 0, 0)\"}]}"
+        }
+      ]
+    },
+    "e3db_group_census": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\": \"{\\\"group\\\": \\\"Guard\\\", \\\"exists\\\": false, \\\"id\\\": null, \\\"children\\\": [], \\\"foreign\\\": [], \\\"orphans\\\": []}\"}"
+          }
+        ]
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\": \"{\\\"group\\\": \\\"Guard\\\", \\\"exists\\\": true, \\\"id\\\": \\\"g-1\\\", \\\"children\\\": [{\\\"name\\\": \\\"Guard__post1\\\", \\\"location\\\": \\\"(0, 0.5, 0)\\\"}, {\\\"name\\\": \\\"Guard__post2\\\", \\\"location\\\": \\\"(2, 0.5, 0)\\\"}], \\\"foreign\\\": [], \\\"orphans\\\": []}\"}"
+          }
+        ]
+      }
+    ],
+    "copy_visual": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"Result\": \"Success\"}"
+        }
+      ]
+    },
+    "find_visual": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"Result\": {\"Name\": \"Guard\", \"Id\": \"g-1\", \"WorldLocation\": \"(0, 0, 0)\", \"WorldRotationDegrees\": \"(0, 0, 0)\"}}"
+        }
+      ]
+    }
+  },
+  "reference": [
+    {
+      "tool": "e3d_status",
+      "args": {}
+    },
+    {
+      "tool": "e3d_build",
+      "args": {
+        "action": "check",
+        "parts": {
+          "group": "Guard",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "materials": {
+            "steel": {
+              "color": [
+                150,
+                155,
+                165
+              ],
+              "reflectivity": 0.3,
+              "luminosity": 0,
+              "transparency": 0
+            }
+          },
+          "parts": [
+            {
+              "kind": "box",
+              "name": "post1",
+              "at": [
+                0,
+                0.5,
+                0
+              ],
+              "size": [
+                0.1,
+                1,
+                0.1
+              ],
+              "material": "steel"
+            },
+            {
+              "kind": "box",
+              "name": "post2",
+              "at": [
+                2,
+                0.5,
+                0
+              ],
+              "size": [
+                0.1,
+                1,
+                0.1
+              ],
+              "material": "steel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "e3d_build",
+      "args": {
+        "action": "push",
+        "parts": {
+          "group": "Guard",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "materials": {
+            "steel": {
+              "color": [
+                150,
+                155,
+                165
+              ],
+              "reflectivity": 0.3,
+              "luminosity": 0,
+              "transparency": 0
+            }
+          },
+          "parts": [
+            {
+              "kind": "box",
+              "name": "post1",
+              "at": [
+                0,
+                0.5,
+                0
+              ],
+              "size": [
+                0.1,
+                1,
+                0.1
+              ],
+              "material": "steel"
+            },
+            {
+              "kind": "box",
+              "name": "post2",
+              "at": [
+                2,
+                0.5,
+                0
+              ],
+              "size": [
+                0.1,
+                1,
+                0.1
+              ],
+              "material": "steel"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

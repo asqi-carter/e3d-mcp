@@ -1,0 +1,24 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "find_visual",
+   "arguments": {
+    "idOrName": "Line3"
+   }
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"Result\":{\"Name\":\"Line3\",\"Id\":\"28209dc8-c273-4cd6-ae7b-43ea79762475\",\"WorldLocation\":\"(-6.8458796, 0.83, 20)\",\"WorldRotationDegrees\":\"(0, 0, 0)\"}}"
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

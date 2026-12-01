@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+bin/
+obj/
+.localfeed/ref/
+!.localfeed/README.md
+build/lib/
+*.egg-info/
+# Omniverse: venv for usd-core (make omniverse-test) lives in the main checkout's .localfeed
+.localfeed/venv-usd/
+*.demo3d
+*.raw3d
+*.usd
+*.usdc
+*.usdz
+*.mp4
+scratch/
+ci/local.env

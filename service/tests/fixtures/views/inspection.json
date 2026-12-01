@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"name": "overview", "position": "(0,12,16)", "target": "(0,0,0)"},
+    {"name": "infeed close", "position": "(-6,2.5,3)", "target": "(-5,0.8,0)"},
+    {"name": "outfeed close", "position": "(6,2.5,3)", "target": "(5,0.8,0)"},
+    {"name": "lift", "focus": "Lift1"}
+  ]
+}

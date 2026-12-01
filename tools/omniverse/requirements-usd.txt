@@ -1,0 +1,4 @@
+# Environment for dress.py, unpack_textures.py and their tests (make omniverse-test).
+# usd-core ships the pxr Python modules. Never install Omniverse Kit into this venv (see README.md).
+usd-core>=25,<27
+pytest>=8,<9

@@ -1,0 +1,25 @@
+e3d-mcp
+
+Not affiliated with or endorsed by Rockwell Automation, Inc.
+
+Emulate3D and FactoryTalk are trademarks of Rockwell Automation, Inc. They are
+named here only to identify the product this software works with (nominative
+use); no claim is made to them. Emulate3D is licensed separately and none of
+its files are included in this repository.
+
+NVIDIA and Omniverse are trademarks or registered trademarks of NVIDIA
+Corporation. NVIDIA Omniverse is NVIDIA's product; this project only reads and
+writes the USD files it works with and does not include any NVIDIA software.
+
+e3d-mcp itself is released under the MIT License. See LICENSE.
+
+Third-party dependencies
+
+- mcp (MIT)
+- httpx (BSD-3-Clause)
+- pytest (MIT)
+- PyYAML (MIT)
+- usd-core (optional; Modified Apache 2.0, the Tomorrow Open Source Technology License)
+
+The P&ID input of the e3d_pid tool is the JSON knowledge graph written by Scott Duncan's open-source P&ID to Knowledge
+Graph skill, https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph (MIT). It is not included here.

@@ -1,0 +1,3 @@
+pid_tag,plc_tag,signal,data_type,direction,eng_lo,eng_hi,units
+TT-106,TT_106_PV,pv,REAL,to_plc,0,150,degC
+TV-107,STEAM_VLV_OUT,out,REAL,from_plc,0,100,%

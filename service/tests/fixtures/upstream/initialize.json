@@ -1,0 +1,30 @@
+{
+ "request": {
+  "method": "initialize",
+  "params": {
+   "protocolVersion": "2025-06-18",
+   "capabilities": {},
+   "clientInfo": {
+    "name": "e3d-mcp-rec",
+    "version": "0"
+   }
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "protocolVersion": "2025-06-18",
+   "capabilities": {
+    "logging": {},
+    "tools": {}
+   },
+   "serverInfo": {
+    "name": "Emulate3D",
+    "version": "19.2.1.1"
+   },
+   "instructions": "You must call the get capabilities tool before using any other Emulate3D MCP tool as you need to know what permissions you have access to. This will then determine which tools and skills can be used. Always format numbers using the invariant culture (a '.' decimal separator and no digit grouping), for both plain numbers and Vector3 values such as '(1.5, 2.25, 3.75)'."
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

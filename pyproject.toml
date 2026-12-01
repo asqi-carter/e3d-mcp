@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e3d-mcp"
+version = "0.1.0"
+description = "Safe, verifiable agent control of Rockwell Emulate3D 2026 over MCP"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "ASQI"}]
+# PRD 0022: public package metadata.
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "mcp>=1.2,<2",
+    "httpx>=0.27,<1",
+]
+
+[project.urls]
+Homepage = "https://asqi.org"
+
+[project.scripts]
+e3d-mcp = "service.main:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "pyyaml>=6"]
+# usd-core gives film.usd_export its prim count (pxr). Never install it next to Omniverse Kit (tools/omniverse/README.md).
+omniverse = ["usd-core>=25,<27"]
+
+[tool.setuptools]
+packages = ["service", "bridge"]
+
+[tool.setuptools.package-data]
+bridge = ["E3dBridge.cs", "E3dBridge.csproj", "E3dBridgeRestart.cs", "E3dBridgeRestart.csproj", "PidProcess.cs"]

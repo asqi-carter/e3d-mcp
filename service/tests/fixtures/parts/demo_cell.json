@@ -1,0 +1,492 @@
+{
+  "group": "DemoCell",
+  "origin": [
+    10.0,
+    0.0,
+    5.0
+  ],
+  "materials": {
+    "steel": {
+      "color": [
+        150,
+        155,
+        165
+      ],
+      "reflectivity": 0.35,
+      "luminosity": 0.0,
+      "transparency": 0.0
+    },
+    "belt": {
+      "color": [
+        40,
+        42,
+        46
+      ],
+      "reflectivity": 0.05,
+      "luminosity": 0.0,
+      "transparency": 0.0
+    },
+    "safety": {
+      "color": [
+        240,
+        190,
+        20
+      ],
+      "reflectivity": 0.1,
+      "luminosity": 0.0,
+      "transparency": 0.0
+    },
+    "lamp_red": {
+      "color": [
+        230,
+        30,
+        30
+      ],
+      "reflectivity": 0.0,
+      "luminosity": 0.8,
+      "transparency": 0.0
+    },
+    "lamp_amber": {
+      "color": [
+        255,
+        170,
+        0
+      ],
+      "reflectivity": 0.0,
+      "luminosity": 0.8,
+      "transparency": 0.0
+    },
+    "lamp_green": {
+      "color": [
+        30,
+        200,
+        60
+      ],
+      "reflectivity": 0.0,
+      "luminosity": 0.8,
+      "transparency": 0.0
+    },
+    "label": {
+      "color": [
+        245,
+        245,
+        245
+      ],
+      "reflectivity": 0.0,
+      "luminosity": 0.2,
+      "transparency": 0.0
+    }
+  },
+  "parts": [
+    {
+      "kind": "box",
+      "name": "plinth",
+      "at": [
+        0,
+        0.05,
+        0
+      ],
+      "material": "steel",
+      "size": [
+        6.0,
+        0.1,
+        2.4
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_01",
+      "at": [
+        -2.45,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_02",
+      "at": [
+        -1.7500000000000002,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_03",
+      "at": [
+        -1.0500000000000003,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_04",
+      "at": [
+        -0.35000000000000053,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_05",
+      "at": [
+        0.34999999999999964,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_06",
+      "at": [
+        1.0499999999999998,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_07",
+      "at": [
+        1.7499999999999991,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "belt_08",
+      "at": [
+        2.4499999999999993,
+        0.16,
+        0
+      ],
+      "material": "belt",
+      "size": [
+        0.68,
+        0.12,
+        0.8
+      ]
+    },
+    {
+      "kind": "cylinder",
+      "name": "roller_in",
+      "at": [
+        -2.85,
+        0.2,
+        0
+      ],
+      "material": "steel",
+      "radius": 0.08,
+      "length": 0.9,
+      "axis": "z"
+    },
+    {
+      "kind": "cylinder",
+      "name": "roller_out",
+      "at": [
+        2.85,
+        0.2,
+        0
+      ],
+      "material": "steel",
+      "radius": 0.08,
+      "length": 0.9,
+      "axis": "z"
+    },
+    {
+      "kind": "box",
+      "name": "post_ws",
+      "at": [
+        -2.8,
+        0.7,
+        -1.1
+      ],
+      "material": "safety",
+      "size": [
+        0.08,
+        1.2,
+        0.08
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "post_wn",
+      "at": [
+        -2.8,
+        0.7,
+        1.1
+      ],
+      "material": "safety",
+      "size": [
+        0.08,
+        1.2,
+        0.08
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "post_es",
+      "at": [
+        2.8,
+        0.7,
+        -1.1
+      ],
+      "material": "safety",
+      "size": [
+        0.08,
+        1.2,
+        0.08
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "post_en",
+      "at": [
+        2.8,
+        0.7,
+        1.1
+      ],
+      "material": "safety",
+      "size": [
+        0.08,
+        1.2,
+        0.08
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "rail_top_s",
+      "at": [
+        0,
+        1.25,
+        -1.1
+      ],
+      "material": "safety",
+      "size": [
+        5.6,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "rail_mid_s",
+      "at": [
+        0,
+        0.8,
+        -1.1
+      ],
+      "material": "safety",
+      "size": [
+        5.6,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "rail_top_n",
+      "at": [
+        0,
+        1.25,
+        1.1
+      ],
+      "material": "safety",
+      "size": [
+        5.6,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "rail_mid_n",
+      "at": [
+        0,
+        0.8,
+        1.1
+      ],
+      "material": "safety",
+      "size": [
+        5.6,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "rail_end_w",
+      "at": [
+        -2.8,
+        1.25,
+        0
+      ],
+      "material": "safety",
+      "size": [
+        0.05,
+        0.05,
+        2.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "rail_end_e",
+      "at": [
+        2.8,
+        1.25,
+        0
+      ],
+      "material": "safety",
+      "size": [
+        0.05,
+        0.05,
+        2.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "column_base",
+      "at": [
+        3.6,
+        0.15,
+        0
+      ],
+      "material": "steel",
+      "size": [
+        0.4,
+        0.1,
+        0.4
+      ]
+    },
+    {
+      "kind": "cylinder",
+      "name": "column",
+      "at": [
+        3.6,
+        1.1,
+        0
+      ],
+      "material": "steel",
+      "radius": 0.1,
+      "length": 1.9
+    },
+    {
+      "kind": "cylinder",
+      "name": "stack_pole",
+      "at": [
+        3.6,
+        2.2,
+        0
+      ],
+      "material": "steel",
+      "radius": 0.03,
+      "length": 0.3
+    },
+    {
+      "kind": "cylinder",
+      "name": "stack_red",
+      "at": [
+        3.6,
+        2.42,
+        0
+      ],
+      "material": "lamp_red",
+      "radius": 0.07,
+      "length": 0.12
+    },
+    {
+      "kind": "cylinder",
+      "name": "stack_amber",
+      "at": [
+        3.6,
+        2.55,
+        0
+      ],
+      "material": "lamp_amber",
+      "radius": 0.07,
+      "length": 0.12
+    },
+    {
+      "kind": "cylinder",
+      "name": "stack_green",
+      "at": [
+        3.6,
+        2.68,
+        0
+      ],
+      "material": "lamp_green",
+      "radius": 0.07,
+      "length": 0.12
+    },
+    {
+      "kind": "sphere",
+      "name": "stack_cap",
+      "at": [
+        3.6,
+        2.78,
+        0
+      ],
+      "material": "steel",
+      "radius": 0.05
+    },
+    {
+      "kind": "text",
+      "name": "label",
+      "at": [
+        0,
+        1.5,
+        -1.2
+      ],
+      "material": "label",
+      "text": "CELL 1",
+      "height": 0.15,
+      "billboard": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "get_property",
+   "arguments": {
+    "visual": {
+     "Name": "Line3",
+     "Id": "28209dc8-c273-4cd6-ae7b-43ea79762475"
+    },
+    "propertyName": "Speed"
+   }
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"ErrorMessage\":\"Property \\u0027Speed\\u0027 not found\"}"
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

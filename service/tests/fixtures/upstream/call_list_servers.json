@@ -1,0 +1,22 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "list_servers",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"Result\":\"Server: Tag2, Connected: False\\r\\nServer: Tag3, Connected: False\\r\\n\"}"
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

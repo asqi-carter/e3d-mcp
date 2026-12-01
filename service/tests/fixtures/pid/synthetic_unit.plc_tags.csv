@@ -1,0 +1,18 @@
+name,data_type,description
+LT_101_PV,REAL,Feed tank level
+LSL102,BOOL,Feed tank low level switch
+FT_105,REAL,Heater feed flow
+TT_106_PV,REAL,Heater outlet temperature
+LT_108_PV,REAL,Product tank level
+LT108PV,REAL,Product tank level (duplicate naming)
+XV_103_CMD,BOOL,Feed inlet valve open command
+XV_103_ZSO,BOOL,Feed inlet valve open limit
+XV_103_ZSC,BOOL,Feed inlet valve closed limit
+FV_105_OUT,REAL,Heater feed flow valve output
+TV107_CV,REAL,Steam valve output (old name)
+STEAM_VLV_OUT,REAL,Steam valve output
+P_101_RUN,BOOL,Transfer pump run command
+P_101_RUN_FB,BOOL,Transfer pump running feedback
+AG_101_RUN,DINT,Agitator run (wrong type on purpose)
+SPARE_01,BOOL,Spare
+LIC_101_SP,REAL,Level controller setpoint

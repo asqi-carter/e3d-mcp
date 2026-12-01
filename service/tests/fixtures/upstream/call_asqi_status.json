@@ -1,0 +1,17 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "asqi_status",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": []
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

@@ -1,0 +1,1380 @@
+{
+ "request": {
+  "method": "tools/list",
+  "params": {}
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "tools": [
+    {
+     "name": "asqi_screenshot",
+     "description": "Captures the 3D view as a square PNG, optionally after switching to a named camera view.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "size": {
+        "description": "Image size in pixels (square), 64-2048. Default 800.",
+        "type": "integer",
+        "default": 800
+       },
+       "view": {
+        "description": "Optional camera view name to switch to first.",
+        "type": "string",
+        "default": null
+       }
+      }
+     }
+    },
+    {
+     "name": "load_tags",
+     "description": "Loads the listed tags from the given tag servers.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "tags": {
+        "type": "array",
+        "items": {
+         "description": "Represents tags to load from a specific server.",
+         "type": "object",
+         "properties": {
+          "ServerName": {
+           "description": "The name of the server to load tags from.",
+           "type": "string"
+          },
+          "TagNames": {
+           "description": "The list of tag names to load.",
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "tags"
+      ]
+     }
+    },
+    {
+     "name": "get_visual_script_event_snippets",
+     "description": "Lists the scripting events available for a given visual.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "visual": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "Id": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "WorldLocation": {
+          "description": "+X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+         },
+         "WorldRotationDegrees": {
+          "description": "\r\nForm a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards.\r\nThe forward direction is in the +z axis with a rotation of (0,0,0), with a rotation of (0, 90, 0) the forward direction is in the +z axis.\r\n"
+         }
+        }
+       }
+      },
+      "required": [
+       "visual"
+      ]
+     }
+    },
+    {
+     "name": "asqi_status",
+     "description": "Reports a summary of the current model, document, tag server and camera state.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "modify_source_within_project",
+     "description": "Adds or updates scripts inside a C# script project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "script": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "Type": {
+          "type": "integer"
+         },
+         "Sources": {
+          "type": [
+           "array",
+           "null"
+          ],
+          "items": {
+           "type": "object",
+           "properties": {
+            "Name": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "Source": {
+             "type": [
+              "string",
+              "null"
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "script"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "delete_visual",
+     "description": "Deletes a named visual from the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "visualName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "visualName"
+      ]
+     }
+    },
+    {
+     "name": "create_custom_properties",
+     "description": "Adds custom properties to visuals from JSON-serialised values and type names.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "propertyCreations": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "VisualName": {
+           "type": "string"
+          },
+          "PropertyName": {
+           "type": "string"
+          },
+          "Value": {
+           "description": "The value of the property, as json",
+           "type": "string"
+          },
+          "PropertyType": {
+           "description": "The type of the property",
+           "type": "string"
+          },
+          "Description": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "propertyCreations"
+      ]
+     }
+    },
+    {
+     "name": "mcp_connection_creation",
+     "description": "Connects one visual to another, optionally moving the source visual to align with the target.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "connection": {
+        "type": "object",
+        "properties": {
+         "ConnectingFromVisual": {
+          "description": "The visual that will be moved when creating the connection.",
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "Name": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "Id": {
+            "type": "string",
+            "format": "uuid"
+           },
+           "WorldLocation": {
+            "description": "+X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+           },
+           "WorldRotationDegrees": {
+            "description": "\r\nForm a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards.\r\nThe forward direction is in the +z axis with a rotation of (0,0,0), with a rotation of (0, 90, 0) the forward direction is in the +z axis.\r\n"
+           }
+          }
+         },
+         "ConnectingToVisual": {
+          "description": "The visual that will be connect to when creating the connection.",
+          "type": [
+           "object",
+           "null"
+          ],
+          "properties": {
+           "Name": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "Id": {
+            "type": "string",
+            "format": "uuid"
+           },
+           "WorldLocation": {
+            "description": "+X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+           },
+           "WorldRotationDegrees": {
+            "description": "\r\nForm a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards.\r\nThe forward direction is in the +z axis with a rotation of (0,0,0), with a rotation of (0, 90, 0) the forward direction is in the +z axis.\r\n"
+           }
+          }
+         },
+         "ConnectingFromConnectorName": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "ConnectingToConnectorName": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "AdjustLocation": {
+          "description": "Whether to adjust the location of the connecting visual",
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "required": [
+       "connection"
+      ]
+     }
+    },
+    {
+     "name": "asqi_set_props",
+     "description": "Sets properties on a visual and reads each one back to confirm the change.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "visual": {
+        "description": "Visual name or path, e.g. Line3 or Line3.PE1.",
+        "type": "string"
+       },
+       "properties": {
+        "description": "Property name -> value (as text).",
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "visual",
+       "properties"
+      ]
+     }
+    },
+    {
+     "name": "get_api_for_type",
+     "description": "Returns the public methods and properties of a type that are usable from scripts.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     }
+    },
+    {
+     "name": "list_bindings",
+     "description": "Lists property bindings, optionally limited to one tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "default": null
+       },
+       "searchTerm": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "default": null
+       }
+      }
+     }
+    },
+    {
+     "name": "disconnect_all_servers",
+     "description": "Disconnects every tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "generate_conveyor_path",
+     "description": "Generates a conveyor path from the source visuals in the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "sourceVisualNames": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "sinkVisualNames": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "dynamic": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "sourceVisualNames",
+       "sinkVisualNames",
+       "dynamic"
+      ]
+     }
+    },
+    {
+     "name": "add_catalog_item",
+     "description": "Adds a catalog item to the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "CatalogName": {
+           "type": "string"
+          },
+          "CatalogItemName": {
+           "type": "string"
+          },
+          "Count": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "CatalogName",
+          "CatalogItemName"
+         ]
+        }
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    },
+    {
+     "name": "asqi_configure_server",
+     "description": "Sets the protocol address of an existing tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       },
+       "address": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName",
+       "address"
+      ]
+     }
+    },
+    {
+     "name": "list_servers",
+     "description": "Lists the tag servers and their connection state.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "list_skills",
+     "description": "Lists the available skills with their names and descriptions.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "get_selected_visuals",
+     "description": "Lists the currently selected visuals.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "list_tags",
+     "description": "Lists the tags of a named tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       },
+       "searchTerm": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "default": null
+       }
+      },
+      "required": [
+       "serverName"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "run_scripted_tests",
+     "description": "Runs the scripted tests in the model and returns their results.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "unload_tags",
+     "description": "Unloads the listed tags from the given tag servers.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "tags": {
+        "type": "array",
+        "items": {
+         "description": "Represents tags to load from a specific server.",
+         "type": "object",
+         "properties": {
+          "ServerName": {
+           "description": "The name of the server to load tags from.",
+           "type": "string"
+          },
+          "TagNames": {
+           "description": "The list of tag names to load.",
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "tags"
+      ]
+     }
+    },
+    {
+     "name": "get_project_sources",
+     "description": "Returns details of a script, including its sources.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "scriptContainerName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "scriptContainerName"
+      ]
+     }
+    },
+    {
+     "name": "get_property",
+     "description": "Returns the value of one property of a visual.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "visual": {
+        "type": "object",
+        "properties": {
+         "Name": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "Id": {
+          "type": "string",
+          "format": "uuid"
+         },
+         "WorldLocation": {
+          "description": "+X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+         },
+         "WorldRotationDegrees": {
+          "description": "\r\nForm a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards.\r\nThe forward direction is in the +z axis with a rotation of (0,0,0), with a rotation of (0, 90, 0) the forward direction is in the +z axis.\r\n"
+         }
+        }
+       },
+       "propertyName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "visual",
+       "propertyName"
+      ]
+     }
+    },
+    {
+     "name": "remove_server",
+     "description": "Removes a tag server by name.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName"
+      ]
+     }
+    },
+    {
+     "name": "asqi_force_tag",
+     "description": "Forces a value onto a tag in the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       },
+       "tag": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName",
+       "tag",
+       "value"
+      ]
+     }
+    },
+    {
+     "name": "add_aspect",
+     "description": "Adds an aspect to a visual.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "visualName": {
+        "type": "string"
+       },
+       "aspectTypeName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "visualName",
+       "aspectTypeName"
+      ]
+     }
+    },
+    {
+     "name": "get_log",
+     "description": "Returns the most recent lines of the Emulate3D log.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "asqi_view",
+     "description": "Moves the 3D view camera to focus on a visual or to an explicit position and target.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "focus": {
+        "type": "string",
+        "default": null
+       },
+       "position": {
+        "type": "string",
+        "default": null
+       },
+       "target": {
+        "type": "string",
+        "default": null
+       }
+      }
+     }
+    },
+    {
+     "name": "get_detailed_catalog_item_information",
+     "description": "Returns detailed information about catalog items.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "CatalogName": {
+           "type": "string"
+          },
+          "CatalogItemName": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "CatalogName",
+          "CatalogItemName"
+         ]
+        }
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    },
+    {
+     "name": "asqi_save_copy",
+     "description": "Saves a copy of the current model to a new file path.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "description": "Absolute Windows path ending in .demo3d.",
+        "type": "string"
+       },
+       "overwrite": {
+        "type": "boolean",
+        "default": false
+       }
+      },
+      "required": [
+       "path"
+      ]
+     }
+    },
+    {
+     "name": "connect_all_servers",
+     "description": "Connects every tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "asqi_log_tail",
+     "description": "Returns the tail of the Emulate3D log file, optionally filtered by a regular expression.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "lines": {
+        "type": "integer",
+        "default": 100
+       },
+       "filter": {
+        "type": "string",
+        "default": null
+       }
+      }
+     }
+    },
+    {
+     "name": "find_visual",
+     "description": "Finds a visual by name or id.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "idOrName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "idOrName"
+      ]
+     }
+    },
+    {
+     "name": "asqi_restart_mcp",
+     "description": "Restarts the Emulate3D web server after a short delay.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "delayMs": {
+        "description": "Delay before restart in ms (default 1500).",
+        "type": "integer",
+        "default": 1500
+       }
+      }
+     }
+    },
+    {
+     "name": "document_run",
+     "description": "Starts the model running.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "settings": {
+        "type": "object",
+        "properties": {
+         "Speed": {
+          "description": "Speed to run the model.",
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "enum": [
+             "NaN",
+             "Infinity",
+             "-Infinity"
+            ]
+           }
+          ]
+         },
+         "StopAtTime": {
+          "description": "Timee to stop the model, in seconds",
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "enum": [
+             "NaN",
+             "Infinity",
+             "-Infinity"
+            ]
+           }
+          ]
+         }
+        }
+       }
+      },
+      "required": [
+       "settings"
+      ]
+     }
+    },
+    {
+     "name": "asqi_run_until",
+     "description": "Runs the model until a stated condition holds, then stops it.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "condition": {
+        "type": "string"
+       },
+       "maxModelSeconds": {
+        "description": "Max model seconds to run before giving up (default 120, max 3600).",
+        "type": "number",
+        "default": 120
+       },
+       "mode": {
+        "description": "Fast or Normal (Normal = real time, good for video).",
+        "type": "string",
+        "default": "Fast"
+       },
+       "timeoutSec": {
+        "description": "Wall-clock timeout seconds (default 180).",
+        "type": "integer",
+        "default": 180
+       }
+      },
+      "required": [
+       "condition"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "asqi_read_tags",
+     "description": "Reads the current values of loaded tags on a tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       },
+       "tags": {
+        "description": "Tag names.",
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "serverName",
+       "tags"
+      ]
+     }
+    },
+    {
+     "name": "unbind_server",
+     "description": "Removes all bindings of a tag server.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName"
+      ]
+     }
+    },
+    {
+     "name": "asqi_reset_safe",
+     "description": "Resets the simulation from the UI thread.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "enumerate_document",
+     "description": "Lists the contents of the model document.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "list_resources",
+     "description": "Lists the resources attached to a skill.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "skillName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "skillName"
+      ]
+     }
+    },
+    {
+     "name": "disconnect_server",
+     "description": "Disconnects a tag server by name.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "asqi_run_for",
+     "description": "Runs the model for a fixed number of model seconds, then stops it.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "seconds": {
+        "description": "Model seconds to advance, 0 < seconds <= 600.",
+        "type": "number"
+       },
+       "mode": {
+        "description": "Fast or Normal.",
+        "type": "string",
+        "default": "Fast"
+       },
+       "timeoutSec": {
+        "description": "Wall-clock timeout in seconds (default 120).",
+        "type": "integer",
+        "default": 120
+       }
+      },
+      "required": [
+       "seconds"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "get_resource",
+     "description": "Returns a named resource from a skill.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "skillName": {
+        "type": "string"
+       },
+       "resourceName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "skillName",
+       "resourceName"
+      ]
+     }
+    },
+    {
+     "name": "list_all_catalog_items",
+     "description": "Lists all items in the loaded catalog.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "document_reset",
+     "description": "Resets the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "add_server",
+     "description": "Adds a tag server by name.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName"
+      ]
+     }
+    },
+    {
+     "name": "connect_server",
+     "description": "Connects a tag server by name.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "serverName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "serverName"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "copy_visual",
+     "description": "Clones visuals from a collection.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "copyVisuals": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "Name": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "Id": {
+           "type": "string",
+           "format": "uuid"
+          },
+          "CopyModifier": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "properties": {
+            "Name": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "Id": {
+             "type": "string",
+             "format": "uuid"
+            },
+            "WorldLocation": {
+             "description": "Use the format (x,y,z) when setting this from json, always using invariant-culture numbers (a '.' decimal separator, e.g. (1.5,2.25,3.75)). +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+            },
+            "WorldRotationDegrees": {
+             "description": "Use the format (pitch,yaw,roll) when setting this from json, always using invariant-culture numbers (a '.' decimal separator, e.g. (1.5,2.25,3.75)). Form a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+            },
+            "ParentId": {
+             "description": "The optional Id of the parent visual. This is used to move the visual to a new parent.",
+             "type": [
+              "string",
+              "null"
+             ],
+             "format": "uuid"
+            },
+            "Properties": {
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "copyVisuals"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "get_detailed_visual_information",
+     "description": "Returns detailed information about a visual found by name or id.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "idOrName": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "idOrName"
+      ]
+     }
+    },
+    {
+     "name": "bind_properties",
+     "description": "Binds visual properties to tag server items.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "bindings": {
+        "type": "array",
+        "items": {
+         "description": "Represents a binding between a visual property and a server item.",
+         "type": "object",
+         "properties": {
+          "VisualName": {
+           "description": "The name of the visual.",
+           "type": "string"
+          },
+          "PropertyName": {
+           "description": "The property name on the visual to bind.",
+           "type": "string"
+          },
+          "ServerName": {
+           "description": "The name of the server.",
+           "type": "string"
+          },
+          "TagName": {
+           "description": "The tag path to bind to.",
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "bindings"
+      ]
+     }
+    },
+    {
+     "name": "unbind_properties",
+     "description": "Unbinds visual properties.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "unbindings": {
+        "type": "array",
+        "items": {
+         "description": "Represents a visual property to unbind.",
+         "type": "object",
+         "properties": {
+          "VisualName": {
+           "description": "The name of the visual.",
+           "type": "string"
+          },
+          "PropertyName": {
+           "description": "The property name on the visual to unbind.",
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "unbindings"
+      ]
+     }
+    },
+    {
+     "name": "create_c_sharp_project",
+     "description": "Creates a container for C# scripts.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "options": {
+        "description": "Create a new C# project which contains multiple C# scripts.",
+        "type": "object",
+        "properties": {
+         "Visual": {
+          "description": "The visual to add the script to. This is required.",
+          "type": "object",
+          "properties": {
+           "Name": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "Id": {
+            "type": "string",
+            "format": "uuid"
+           },
+           "WorldLocation": {
+            "description": "+X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+           },
+           "WorldRotationDegrees": {
+            "description": "\r\nForm a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards.\r\nThe forward direction is in the +z axis with a rotation of (0,0,0), with a rotation of (0, 90, 0) the forward direction is in the +z axis.\r\n"
+           }
+          }
+         },
+         "Name": {
+          "description": "The name of the script.",
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "CSharpType": {
+          "description": "The type of project, use 0 to create a script and 1 to create an aspect.",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "Visual"
+        ]
+       }
+      },
+      "required": [
+       "options"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "asqi_view_shot",
+     "description": "Captures a PNG of what the 3D view camera currently shows.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "width": {
+        "type": "integer",
+        "default": 1280
+       },
+       "height": {
+        "type": "integer",
+        "default": 720
+       }
+      }
+     }
+    },
+    {
+     "name": "document_stop",
+     "description": "Stops the model running.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "modify_visual",
+     "description": "Changes the location, rotation or properties of a visual.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "visualInfos": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "Name": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "Id": {
+           "type": "string",
+           "format": "uuid"
+          },
+          "WorldLocation": {
+           "description": "Use the format (x,y,z) when setting this from json, always using invariant-culture numbers (a '.' decimal separator, e.g. (1.5,2.25,3.75)). +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+          },
+          "WorldRotationDegrees": {
+           "description": "Use the format (pitch,yaw,roll) when setting this from json, always using invariant-culture numbers (a '.' decimal separator, e.g. (1.5,2.25,3.75)). Form a rotation from Yaw (Y-Axis rotation), Pitch (X-Axis rotation) and Roll (Z-Axis rotation) where +X axis is left, -X axis is right, +Y axis is up, -Y axis is down. +Z axis is forward and -Z axis is backwards."
+          },
+          "ParentId": {
+           "description": "The optional Id of the parent visual. This is used to move the visual to a new parent.",
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "uuid"
+          },
+          "Properties": {
+           "type": [
+            "object",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "required": [
+       "visualInfos"
+      ]
+     },
+     "execution": {
+      "taskSupport": "optional"
+     }
+    },
+    {
+     "name": "get_mesh_info",
+     "description": "Returns mesh information for the document.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "get_capabilities",
+     "description": "Returns the current capabilities of the connected Emulate3D instance.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "get_skill",
+     "description": "Returns the full content of a skill by name.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     }
+    },
+    {
+     "name": "asqi_snapshot",
+     "description": "Returns the state of sensors and motors across the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    },
+    {
+     "name": "get_scripts",
+     "description": "Lists the scripts in the model.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {}
+     }
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

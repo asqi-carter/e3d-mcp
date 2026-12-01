@@ -1,0 +1,28 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "get_detailed_visual_information",
+   "arguments": {
+    "visual": {
+     "Name": "Line3",
+     "Id": "28209dc8-c273-4cd6-ae7b-43ea79762475"
+    }
+   }
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "An error occurred invoking 'get_detailed_visual_information'."
+    }
+   ],
+   "isError": true
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

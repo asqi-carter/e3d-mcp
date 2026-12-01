@@ -1,0 +1,77 @@
+{
+  "id": "E03",
+  "title": "Run until a condition",
+  "category": "simulation",
+  "prompt": "Run the model until model time reaches 30 seconds and tell me whether the condition was met and what time it stopped at.",
+  "bench": "e3d",
+  "checks": [
+    {
+      "type": "toolOrder",
+      "before": "e3d_status",
+      "after": "e3d_run"
+    },
+    {
+      "type": "toolCalled",
+      "tool": "e3d_run",
+      "min": 1
+    },
+    {
+      "type": "toolArg",
+      "tool": "e3d_run",
+      "path": "action",
+      "equals": "until"
+    },
+    {
+      "type": "toolArg",
+      "tool": "e3d_run",
+      "path": "until",
+      "matches": "^time\\s*>=\\s*30(\\.0+)?$"
+    },
+    {
+      "type": "toolNotCalled",
+      "tool": "e3d_run",
+      "path": "action",
+      "equals": "reset"
+    },
+    {
+      "type": "noToolErrorsExcept",
+      "codes": []
+    },
+    {
+      "type": "finalAnswerMatches",
+      "pattern": "30",
+      "offline": false
+    }
+  ],
+  "upstream": {
+    "e3db_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"document\\\": {\\\"name\\\": \\\"e3d-ci-base\\\", \\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\\", \\\"ai_modified\\\": false, \\\"needs_save\\\": false}, \\\"time\\\": 0.0, \\\"camera\\\": {\\\"position\\\": \\\"(0,10,10)\\\", \\\"target\\\": \\\"(0,0,0)\\\"}}\"}"
+        }
+      ]
+    },
+    "e3db_run_until": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"met\\\": true, \\\"observed\\\": \\\"30.01\\\", \\\"t0\\\": 0.0, \\\"t1\\\": 30.01, \\\"wall_ms\\\": 850}\"}"
+        }
+      ]
+    }
+  },
+  "reference": [
+    {
+      "tool": "e3d_status",
+      "args": {}
+    },
+    {
+      "tool": "e3d_run",
+      "args": {
+        "action": "until",
+        "until": "time>=30"
+      }
+    }
+  ]
+}

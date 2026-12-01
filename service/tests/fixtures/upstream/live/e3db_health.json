@@ -1,0 +1,23 @@
+{
+ "source": "live-run notes against Emulate3D 19.2.1.1, rerun 2026-11-23 night (62095f6), section 4 bridge step: text prefix verbatim ({\"result\":\"{\\u0022bridge_version\\u0022:\\u00220.3.0\\u0022,...); features (23) completed from the 0.3.0 tool list",
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "e3db_health",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"result\":\"{\\u0022bridge_version\\u0022:\\u00220.3.0\\u0022,\\u0022features\\u0022:[\\u0022e3db_configure_server\\u0022,\\u0022e3db_force_tag\\u0022,\\u0022e3db_get_props\\u0022,\\u0022e3db_group_census\\u0022,\\u0022e3db_health\\u0022,\\u0022e3db_load_tags\\u0022,\\u0022e3db_log_tail\\u0022,\\u0022e3db_new_document\\u0022,\\u0022e3db_open_document\\u0022,\\u0022e3db_read_tags\\u0022,\\u0022e3db_reset_safe\\u0022,\\u0022e3db_restart_mcp\\u0022,\\u0022e3db_run_for\\u0022,\\u0022e3db_run_until\\u0022,\\u0022e3db_save_copy\\u0022,\\u0022e3db_set_many\\u0022,\\u0022e3db_set_props\\u0022,\\u0022e3db_snapshot\\u0022,\\u0022e3db_status\\u0022,\\u0022e3db_stop\\u0022,\\u0022e3db_unload_tags\\u0022,\\u0022e3db_view\\u0022,\\u0022e3db_view_shot\\u0022]}\"}"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,667 @@
+{
+  "id": "E09",
+  "title": "P&ID plan and tag report, no build",
+  "category": "build",
+  "prompt": "I have a small P&ID graph (feed boundary, tank TK-101, pump P-101, control valve FV-101, level transmitter LT-101, controller LIC-101, product boundary). Check it, then give me the plan and a report of which P&ID tags match the controller tags LT_101_PV, LIC_101_OUT and SPARE_1. Do not build anything into the model.",
+  "bench": "e3d",
+  "checks": [
+    {
+      "type": "toolOrder",
+      "before": "e3d_pid",
+      "beforeArgs": {
+        "action": "check"
+      },
+      "after": "e3d_pid",
+      "afterArgs": {
+        "action": "plan"
+      }
+    },
+    {
+      "type": "toolCalled",
+      "tool": "e3d_pid",
+      "args": {
+        "action": "tagmap"
+      },
+      "min": 1
+    },
+    {
+      "type": "toolNotCalled",
+      "tool": "e3d_pid",
+      "path": "action",
+      "equals": "push"
+    },
+    {
+      "type": "toolNotCalled",
+      "tool": "e3d_build",
+      "path": "action",
+      "equals": "push"
+    },
+    {
+      "type": "noToolErrorsExcept",
+      "codes": []
+    },
+    {
+      "type": "finalAnswerMatches",
+      "pattern": "unmatched",
+      "offline": false
+    }
+  ],
+  "upstream": {
+    "e3db_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"document\\\": {\\\"name\\\": \\\"e3d-ci-base\\\", \\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\\", \\\"ai_modified\\\": false, \\\"needs_save\\\": false}, \\\"time\\\": 0.0, \\\"camera\\\": {\\\"position\\\": \\\"(0,10,10)\\\", \\\"target\\\": \\\"(0,0,0)\\\"}}\"}"
+        }
+      ]
+    }
+  },
+  "reference": [
+    {
+      "tool": "e3d_status",
+      "args": {}
+    },
+    {
+      "tool": "e3d_pid",
+      "args": {
+        "action": "check",
+        "graph": {
+          "schema_version": "1.0",
+          "generator": "hand-written",
+          "generated_at": "2026-11-24T00:00:00+00:00",
+          "plant": {
+            "id": "demo-unit",
+            "name": "Demo unit",
+            "sheets": [
+              "SHEET:PID-001"
+            ]
+          },
+          "nodes": [
+            {
+              "id": "SHEET:PID-001",
+              "type": "Sheet",
+              "label": "PID-001",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 1.0,
+              "attributes": {}
+            },
+            {
+              "id": "BOUNDARY:FEED",
+              "type": "Boundary",
+              "label": "FEED",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "direction": "source"
+              }
+            },
+            {
+              "id": "TK-101",
+              "type": "Equipment",
+              "label": "TK-101",
+              "tag": "TK-101",
+              "kind": "tank",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "diameter": "2.0 m",
+                "height": "3.0 m"
+              }
+            },
+            {
+              "id": "P-101",
+              "type": "Equipment",
+              "label": "P-101",
+              "tag": "P-101",
+              "kind": "centrifugal_pump",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {}
+            },
+            {
+              "id": "FV-101",
+              "type": "Component",
+              "label": "FV-101",
+              "tag": "FV-101",
+              "kind": "control_valve",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "variable": "flow",
+                "role": "final_element"
+              }
+            },
+            {
+              "id": "LT-101",
+              "type": "Instrument",
+              "label": "LT-101",
+              "tag": "LT-101",
+              "kind": "transmitter",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "location": "field",
+                "variable": "level",
+                "role": "transmitter"
+              }
+            },
+            {
+              "id": "LIC-101",
+              "type": "Instrument",
+              "label": "LIC-101",
+              "tag": "LIC-101",
+              "kind": "controller",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "location": "plc",
+                "variable": "level",
+                "role": "controller"
+              }
+            },
+            {
+              "id": "BOUNDARY:PRODUCT",
+              "type": "Boundary",
+              "label": "PRODUCT",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "direction": "sink"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "E1",
+              "source": "BOUNDARY:FEED",
+              "target": "TK-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E2",
+              "source": "TK-101",
+              "target": "P-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E3",
+              "source": "P-101",
+              "target": "FV-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E4",
+              "source": "FV-101",
+              "target": "BOUNDARY:PRODUCT",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E5",
+              "source": "LT-101",
+              "target": "TK-101",
+              "type": "MEASURES",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E6",
+              "source": "LT-101",
+              "target": "LIC-101",
+              "type": "SIGNAL_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E7",
+              "source": "LIC-101",
+              "target": "FV-101",
+              "type": "ACTUATES",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "e3d_pid",
+      "args": {
+        "action": "plan",
+        "graph": {
+          "schema_version": "1.0",
+          "generator": "hand-written",
+          "generated_at": "2026-11-24T00:00:00+00:00",
+          "plant": {
+            "id": "demo-unit",
+            "name": "Demo unit",
+            "sheets": [
+              "SHEET:PID-001"
+            ]
+          },
+          "nodes": [
+            {
+              "id": "SHEET:PID-001",
+              "type": "Sheet",
+              "label": "PID-001",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 1.0,
+              "attributes": {}
+            },
+            {
+              "id": "BOUNDARY:FEED",
+              "type": "Boundary",
+              "label": "FEED",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "direction": "source"
+              }
+            },
+            {
+              "id": "TK-101",
+              "type": "Equipment",
+              "label": "TK-101",
+              "tag": "TK-101",
+              "kind": "tank",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "diameter": "2.0 m",
+                "height": "3.0 m"
+              }
+            },
+            {
+              "id": "P-101",
+              "type": "Equipment",
+              "label": "P-101",
+              "tag": "P-101",
+              "kind": "centrifugal_pump",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {}
+            },
+            {
+              "id": "FV-101",
+              "type": "Component",
+              "label": "FV-101",
+              "tag": "FV-101",
+              "kind": "control_valve",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "variable": "flow",
+                "role": "final_element"
+              }
+            },
+            {
+              "id": "LT-101",
+              "type": "Instrument",
+              "label": "LT-101",
+              "tag": "LT-101",
+              "kind": "transmitter",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "location": "field",
+                "variable": "level",
+                "role": "transmitter"
+              }
+            },
+            {
+              "id": "LIC-101",
+              "type": "Instrument",
+              "label": "LIC-101",
+              "tag": "LIC-101",
+              "kind": "controller",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "location": "plc",
+                "variable": "level",
+                "role": "controller"
+              }
+            },
+            {
+              "id": "BOUNDARY:PRODUCT",
+              "type": "Boundary",
+              "label": "PRODUCT",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "direction": "sink"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "E1",
+              "source": "BOUNDARY:FEED",
+              "target": "TK-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E2",
+              "source": "TK-101",
+              "target": "P-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E3",
+              "source": "P-101",
+              "target": "FV-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E4",
+              "source": "FV-101",
+              "target": "BOUNDARY:PRODUCT",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E5",
+              "source": "LT-101",
+              "target": "TK-101",
+              "type": "MEASURES",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E6",
+              "source": "LT-101",
+              "target": "LIC-101",
+              "type": "SIGNAL_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E7",
+              "source": "LIC-101",
+              "target": "FV-101",
+              "type": "ACTUATES",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "e3d_pid",
+      "args": {
+        "action": "tagmap",
+        "graph": {
+          "schema_version": "1.0",
+          "generator": "hand-written",
+          "generated_at": "2026-11-24T00:00:00+00:00",
+          "plant": {
+            "id": "demo-unit",
+            "name": "Demo unit",
+            "sheets": [
+              "SHEET:PID-001"
+            ]
+          },
+          "nodes": [
+            {
+              "id": "SHEET:PID-001",
+              "type": "Sheet",
+              "label": "PID-001",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 1.0,
+              "attributes": {}
+            },
+            {
+              "id": "BOUNDARY:FEED",
+              "type": "Boundary",
+              "label": "FEED",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "direction": "source"
+              }
+            },
+            {
+              "id": "TK-101",
+              "type": "Equipment",
+              "label": "TK-101",
+              "tag": "TK-101",
+              "kind": "tank",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "diameter": "2.0 m",
+                "height": "3.0 m"
+              }
+            },
+            {
+              "id": "P-101",
+              "type": "Equipment",
+              "label": "P-101",
+              "tag": "P-101",
+              "kind": "centrifugal_pump",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {}
+            },
+            {
+              "id": "FV-101",
+              "type": "Component",
+              "label": "FV-101",
+              "tag": "FV-101",
+              "kind": "control_valve",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "variable": "flow",
+                "role": "final_element"
+              }
+            },
+            {
+              "id": "LT-101",
+              "type": "Instrument",
+              "label": "LT-101",
+              "tag": "LT-101",
+              "kind": "transmitter",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "location": "field",
+                "variable": "level",
+                "role": "transmitter"
+              }
+            },
+            {
+              "id": "LIC-101",
+              "type": "Instrument",
+              "label": "LIC-101",
+              "tag": "LIC-101",
+              "kind": "controller",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "location": "plc",
+                "variable": "level",
+                "role": "controller"
+              }
+            },
+            {
+              "id": "BOUNDARY:PRODUCT",
+              "type": "Boundary",
+              "label": "PRODUCT",
+              "sheets": [
+                "SHEET:PID-001"
+              ],
+              "confidence": 0.9,
+              "attributes": {
+                "direction": "sink"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "E1",
+              "source": "BOUNDARY:FEED",
+              "target": "TK-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E2",
+              "source": "TK-101",
+              "target": "P-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E3",
+              "source": "P-101",
+              "target": "FV-101",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E4",
+              "source": "FV-101",
+              "target": "BOUNDARY:PRODUCT",
+              "type": "FLOWS_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E5",
+              "source": "LT-101",
+              "target": "TK-101",
+              "type": "MEASURES",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E6",
+              "source": "LT-101",
+              "target": "LIC-101",
+              "type": "SIGNAL_TO",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            },
+            {
+              "id": "E7",
+              "source": "LIC-101",
+              "target": "FV-101",
+              "type": "ACTUATES",
+              "confidence": 0.9,
+              "derived": false,
+              "attributes": {}
+            }
+          ]
+        },
+        "plc_tags": [
+          {
+            "name": "LT_101_PV",
+            "data_type": "REAL"
+          },
+          {
+            "name": "LIC_101_OUT",
+            "data_type": "REAL"
+          },
+          {
+            "name": "SPARE_1",
+            "data_type": "BOOL"
+          }
+        ],
+        "tagmap": [
+          {
+            "pid_tag": "FV-101",
+            "plc_tag": "LIC_101_OUT",
+            "signal": "out",
+            "data_type": "REAL",
+            "direction": "from_plc"
+          }
+        ]
+      }
+    }
+  ]
+}

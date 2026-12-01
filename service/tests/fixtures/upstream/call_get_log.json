@@ -1,0 +1,22 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "get_log",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "\r\n--[END EXCEPTION]-------\r\n   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)\r\n   at InvokeStub_Func`1.Invoke(Object, Object, IntPtr*)\r\n   at AsqiTools.<>c__DisplayClass12_0.<AsqiStatus>b__1()\r\n   at System.Dynamic.UpdateDelegates.UpdateAndExecute1[T0,TRet](CallSite site, T0 arg0)\r\n   at CallSite.Target(Closure, CallSite, Object)\r\nContext: Microsoft.CSharp.RuntimeBinder.RuntimeBinderException: 'object' does not contain a definition for 'Configuration'\r\n--\r\nThreads Total:     0\r\n--\r\nScreen Size: {Width=893, Height=528}\r\nShadows: None/High Detail\r\nTexture Memory: 4293918720\r\nOS: Microsoft Windows 11 Home 10.0.26200 (64-bit)\r\nMemory: 18.32 GB / 30.45 GB\r\nHwID: REDACTED\r\nCLR: v4.0.30319\r\nFramework: .NET 10.0.12\r\nEdition: Emulate3D Ultimate Edition 2026 (64-bit)\r\nVersion: 19.2.1.1\r\nCategory: Exception\r\nMessage: 'object' does not contain a definition for 'Configuration'\r\nModel: C:\\Users\\example\\Desktop\\e3ddemos\\mcp-base.demo3d\r\nProgressText: Opening main window\r\nTime: 26-Oct-26 19:25:19\r\n--[EXCEPTION]-----------\r\n26-Oct-26 19:25:14 Info: \tMCP\r\n26-Oct-26 19:25:14 Info: Web Server started on port 9080, 9081 with capabilities: \r\n26-Oct-26 19:25:08 Info: Purged 0 scripts; (0 scripts are referenced from the undo history)\r\n26-Oct-26 19:25:08 Info: Purging old scripts\r\n26-Oct-26 19:25:08 Info: Rebuilding native objects\r\n26-Oct-26 19:25:08 Info: Recompiling all scripts\r\n26-Oct-26 19:25:05 Info: Purged 0 scripts; (0 scripts are referenced from the undo history)\r\n26-Oct-26 19:25:05 Info: Purging old scripts\r\n26-Oct-26 19:25:05 Info: Rebuilding native objects\r\n26-Oct-26 19:25:05 Info: New assembly created for 'AsqiTools' in cache.\r\n26-Oct-26 19:25:02 Info: Recompiling all scripts\r\n26-Oct-26 19:24:59 Info: Purged 0 scripts; (0 scripts are referenced from the undo history)\r\n26-Oct-26 19:24:59 Info: Purging old scripts\r\n26-Oct-26 19:24:59 Info: Rebuilding native objects\r\n26-Oct-26 19:24:59 Error: Failed to compile script AsqiTools: Compilation Failed: AsqiTools 1 error\r\n26-Oct-26 19:24:59 Error: AsqiTools\\C:\\Users\\example\\AppData\\Roaming\\Emulate3D\\emulate3d-dll\\Oyk5Tm7R806eSl5T1M0H1w\\Source\\AsqiTools\\AsqiTools.cs(163,80) : error CS1061: 'IServer' does not contain a definition for 'Name' and no accessible extension method 'Name' accepting a first argument of type 'IServer' could be found (are you missing a using directive or an assembly reference?)\r\n26-Oct-26 19:24:56 Info: Recompiling all scripts\r\n26-Oct-26 19:24:54 Info: Purged 0 scripts; (0 scripts are referenced from the undo history)\r\n26-Oct-26 19:24:54 Info: Purging old scripts\r\n26-Oct-26 19:24:54 Info: Rebuilding native objects\r\n26-Oct-26 19:24:54 Error: Failed to compile script AsqiTools: Compilation Failed: AsqiTools 1 error\r\n26-Oct-26 19:24:54 Error: AsqiTools\\C:\\Users\\example\\AppData\\Roaming\\Emulate3D\\emulate3d-dll\\Oyk5Tm7R806eSl5T1M0H1w\\Source\\AsqiTools\\AsqiTools.cs(163,80) : error CS1061: 'IServer' does not contain a definition for 'Name' and no accessible extension method 'Name' accepting a first argument of type 'IServer' could be found (are you missing a using directive or an assembly reference?)\r\n26-Oct-26 19:24:50 Info: Recompiling all scripts\r\n"
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "e3d-process-params/1",
+  "fluid": {"density_kg_m3": 1000.0, "cp_j_kgk": 4180.0},
+  "nodes": {
+    "TK-101": {"diameter_m": 2.0, "height_m": 3.2, "level0_frac": 0.5, "overflow_frac": 0.95},
+    "TK-102": {"diameter_m": 2.5, "height_m": 3.0, "level0_frac": 0.592, "overflow_frac": 0.95},
+    "P-101": {"h0_m": 40.0, "k_s2_m5": 900000.0, "speed0_frac": 1.0, "q_design_m3h": 12.0},
+    "XV-103": {"kv_m3h_bar": 40.0, "characteristic": "equal_percentage", "rangeability": 50.0, "opening0_frac": 0.673, "stroke_s": 10.0},
+    "FV-105": {"kv_m3h_bar": 25.0, "characteristic": "equal_percentage", "rangeability": 50.0, "opening0_frac": 0.719, "stroke_s": 10.0},
+    "TV-107": {"kv_m3h_bar": 10.0, "characteristic": "equal_percentage", "rangeability": 50.0, "opening0_frac": 0.767, "stroke_s": 10.0},
+    "HV-109": {"kv_m3h_bar": 60.0, "characteristic": "linear", "opening0_frac": 0.5, "stroke_s": 5.0},
+    "E-101": {"scalar": "temperature", "target": {"from_utility": "RUN:E00019"}, "tau_s": 20.0, "dead_s": 2.0, "effectiveness": 0.8, "utility_q_design_m3h": 10.0},
+    "LT-101": {"eng_lo": 0.0, "eng_hi": 3.2, "tau_s": 1.0},
+    "FT-105": {"eng_lo": 0.0, "eng_hi": 30.0, "tau_s": 2.0, "dead_s": 0.5},
+    "TT-106": {"eng_lo": 0.0, "eng_hi": 150.0, "tau_s": 5.0, "dead_s": 1.0},
+    "LT-108": {"eng_lo": 0.0, "eng_hi": 3.0, "tau_s": 1.0},
+    "TI-110": {"eng_lo": 0.0, "eng_hi": 150.0, "tau_s": 5.0},
+    "RUN:E00015": {"static_m": 4.0},
+    "RUN:E00044": {"static_m": 2.0}
+  },
+  "boundaries": {
+    "BOUNDARY:RAW FEED": {"source": true, "head_m": 15.0, "scalars": {"temperature": 20.0}},
+    "BOUNDARY:LP STEAM": {"source": true, "head_m": 20.0, "scalars": {"temperature": 120.0}},
+    "BOUNDARY:CONDENSATE RETURN": {"sink": true, "head_m": 0.0},
+    "BOUNDARY:TO FILLING": {"sink": true, "head_m": 0.0}
+  },
+  "loops": {
+    "LOOP:L-101": {"sp": 1.6},
+    "LOOP:F-105": {"sp": 12.0},
+    "LOOP:T-106": {"sp": 60.0}
+  }
+}

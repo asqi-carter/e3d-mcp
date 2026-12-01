@@ -1,0 +1,22 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "get_capabilities",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "Available Permissions:\r\nAllowSceneRead: Allowed\r\nAllowSceneModification: Allowed\r\nAllowScriptRead: Allowed\r\nAllowScriptModification: Allowed\r\nAllowTestRuns: Allowed\r\nAllowCatalogRead: Allowed\r\nAllowSceneAnimationControl: Allowed\r\nAllowCustomTools: Allowed\r\nAllowConnectionsRead: Allowed\r\nAllowConnectionsWrite: Allowed\r\nAllowConnectServer: Allowed\r\n\r\nAvailable skills:\r\n  csharp-scripting: Best practices for writing C# scripts (NativeObject custom components and Visual Aspects) in Emulate3D. Covers the script lifecycle, the [Auto] attribute, custom properties, source generators, aspects (finding/creating them and getting/setting their properties), in-built and value-changed event handlers, manual event subscription, coroutines, and the compile/save workflow. Use GetResource to retrieve the worked ScaleSensor tutorial and detailed reference tables. Applies only to C# scripting \u2014 not QuickLogic or JScript.\r\n  custom-mcp-tools: Guide for creating custom MCP tools and skills in Emulate3D user scripts. Covers how to register custom tool classes using [McpServerToolType]/[McpServerTool] attributes, and how to define custom skill providers using [McpSkillProvider]. Use GetResource to retrieve reference examples.\r\n  model-building: Guide for AI agents to build Emulate3D models using MCP tools. Covers the coordinate system, rotation conventions, workflow patterns, and common pitfalls. Use GetResource to retrieve detailed reference documents for specific visual types.\r\n  test-framework: An example of the Emulate3D test framework showing how to write scripted tests that run inside a simulation model. The script type must be a project, and the csproj must reference NUnit. Test methods must be decorated with [Emulate3DTest] and the class must inherit from Emulate3DTestFixture.\r\n  asqi-e3d: ASQI operating guide for driving Emulate3D 2026 over MCP. Covers the asqi_* custom tools (safe reset, exact run-for, screenshot, save copy, tag server config, tag read/force), the tag-server workflow, and known 19.2.1 MCP bugs to avoid. Read before running, resetting, or wiring a model to a PLC/Echo.\r\n"
+    }
+   ]
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

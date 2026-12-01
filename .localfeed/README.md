@@ -1,0 +1,2 @@
+# .localfeed (private)
+`ref/` holds Emulate3D 2026 (19.2.1.1) reference assemblies copied from the Emulate3D host's install (`C:\Program Files (x86)\Emulate3D 2026\`). The list comes from the `Demo3D.targets` that Emulate3D script projects import. They are Rockwell binaries: gitignored and never published. They exist so the E3dBridge compiles on Linux (same pattern as logix-mcp `.localfeed/`). To refresh, re-copy from the install after an Emulate3D upgrade.

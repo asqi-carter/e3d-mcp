@@ -1,0 +1,544 @@
+{
+ "schema_version": "1.0",
+ "generator": "synthetic-fixture 0.1",
+ "generated_at": "2026-11-24T00:00:00+00:00",
+ "plant": {
+  "id": "neutralise-unit",
+  "name": "Neutralisation unit",
+  "sheets": [
+   "SHEET:PID-201"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "SHEET:PID-201",
+   "type": "Sheet",
+   "label": "PID-201",
+   "name": "Neutralisation unit",
+   "attributes": {
+    "page": 1,
+    "drawing_number": "PID-201",
+    "title": "Neutralisation unit",
+    "drawing_type": "pid"
+   }
+  },
+  {
+   "id": "BOUNDARY:ACID FEED",
+   "type": "Boundary",
+   "label": "ACID FEED",
+   "name": "ACID FEED",
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "source"
+   }
+  },
+  {
+   "id": "P-201",
+   "type": "Equipment",
+   "label": "P-201",
+   "tag": "P-201",
+   "kind": "centrifugal_pump",
+   "name": "Feed pump",
+   "confidence": 0.9,
+   "attributes": {
+    "driver": "motor"
+   }
+  },
+  {
+   "id": "FT-201",
+   "type": "Instrument",
+   "label": "FT-201",
+   "tag": "FT-201",
+   "kind": "transmitter",
+   "confidence": 0.9,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "FT",
+    "variable": "flow",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "F-201",
+    "inline": true
+   }
+  },
+  {
+   "id": "R-201",
+   "type": "Equipment",
+   "label": "R-201",
+   "tag": "R-201",
+   "kind": "reactor",
+   "name": "Neutralisation reactor",
+   "confidence": 0.9,
+   "attributes": {
+    "shape": "rectangular",
+    "volume": "36 m3"
+   }
+  },
+  {
+   "id": "BOUNDARY:LIME SLURRY",
+   "type": "Boundary",
+   "label": "LIME SLURRY",
+   "name": "LIME SLURRY",
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "source"
+   }
+  },
+  {
+   "id": "TK-202",
+   "type": "Equipment",
+   "label": "TK-202",
+   "tag": "TK-202",
+   "kind": "tank",
+   "name": "Lime slurry tank",
+   "confidence": 0.9,
+   "attributes": {
+    "diameter": "3.0 m",
+    "height": "4.0 m"
+   }
+  },
+  {
+   "id": "P-202",
+   "type": "Equipment",
+   "label": "P-202",
+   "tag": "P-202",
+   "kind": "metering_pump",
+   "name": "Lime dosing pump",
+   "confidence": 0.9,
+   "attributes": {
+    "driver": "motor"
+   }
+  },
+  {
+   "id": "AE-201",
+   "type": "Instrument",
+   "label": "AE-201",
+   "tag": "AE-201",
+   "kind": "analyser",
+   "confidence": 0.9,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "AE",
+    "variable": "ph",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "A-201"
+   }
+  },
+  {
+   "id": "AIC-201",
+   "type": "Instrument",
+   "label": "AIC-201",
+   "tag": "AIC-201",
+   "kind": "controller",
+   "confidence": 0.9,
+   "attributes": {
+    "location": "plc",
+    "isa_letters": "AIC",
+    "variable": "ph",
+    "functions": [
+     "indicate",
+     "control"
+    ],
+    "role": "controller",
+    "loop_key": "A-201"
+   }
+  },
+  {
+   "id": "BOUNDARY:TO TREATMENT",
+   "type": "Boundary",
+   "label": "TO TREATMENT",
+   "name": "TO TREATMENT",
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "sink"
+   }
+  },
+  {
+   "id": "P01.L1.1",
+   "type": "PipeSegment",
+   "label": "3\"-AC-201",
+   "tag": "3\"-AC-201",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L1",
+    "line_number": "3\"-AC-201",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "P01.L2.1",
+   "type": "PipeSegment",
+   "label": "3\"-AC-202",
+   "tag": "3\"-AC-202",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L2",
+    "line_number": "3\"-AC-202",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "P01.L3.1",
+   "type": "PipeSegment",
+   "label": "3\"-AC-203",
+   "tag": "3\"-AC-203",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L3",
+    "line_number": "3\"-AC-203",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "P01.L4.1",
+   "type": "PipeSegment",
+   "label": "2\"-LS-201",
+   "tag": "2\"-LS-201",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L4",
+    "line_number": "2\"-LS-201",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "P01.L5.1",
+   "type": "PipeSegment",
+   "label": "1\"-LS-202",
+   "tag": "1\"-LS-202",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L5",
+    "line_number": "1\"-LS-202",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "P01.L6.1",
+   "type": "PipeSegment",
+   "label": "1\"-LS-203",
+   "tag": "1\"-LS-203",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L6",
+    "line_number": "1\"-LS-203",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "P01.L7.1",
+   "type": "PipeSegment",
+   "label": "4\"-NW-201",
+   "tag": "4\"-NW-201",
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L7",
+    "line_number": "4\"-NW-201",
+    "segment": 1,
+    "segments": 1
+   }
+  },
+  {
+   "id": "LOOP:A-201",
+   "type": "ControlLoop",
+   "label": "A-201",
+   "kind": "control",
+   "confidence": 0.9,
+   "attributes": {
+    "variable": "ph",
+    "loop_type": "control",
+    "sensors": [
+     "AE-201"
+    ],
+    "controllers": [
+     "AIC-201"
+    ],
+    "final_elements": [
+     "P-202"
+    ],
+    "measured_at": [
+     "R-201"
+    ],
+    "manipulated_at": [
+     "P-202 on 1\"-LS-202"
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "E00001",
+   "source": "BOUNDARY:ACID FEED",
+   "target": "P01.L1.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00002",
+   "source": "P01.L1.1",
+   "target": "P-201",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00003",
+   "source": "P-201",
+   "target": "P01.L2.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00004",
+   "source": "P01.L2.1",
+   "target": "FT-201",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00005",
+   "source": "FT-201",
+   "target": "P01.L3.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00006",
+   "source": "P01.L3.1",
+   "target": "R-201",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00007",
+   "source": "BOUNDARY:LIME SLURRY",
+   "target": "P01.L4.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00008",
+   "source": "P01.L4.1",
+   "target": "TK-202",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00009",
+   "source": "TK-202",
+   "target": "P01.L5.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00010",
+   "source": "P01.L5.1",
+   "target": "P-202",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00011",
+   "source": "P-202",
+   "target": "P01.L6.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00012",
+   "source": "P01.L6.1",
+   "target": "R-201",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00013",
+   "source": "R-201",
+   "target": "P01.L7.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00014",
+   "source": "P01.L7.1",
+   "target": "BOUNDARY:TO TREATMENT",
+   "type": "FLOWS_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00015",
+   "source": "FT-201",
+   "target": "P01.L2.1",
+   "type": "MEASURES",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "inline": true
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00016",
+   "source": "AE-201",
+   "target": "R-201",
+   "type": "MEASURES",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00017",
+   "source": "AE-201",
+   "target": "AIC-201",
+   "type": "SIGNAL_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00018",
+   "source": "AIC-201",
+   "target": "P-202",
+   "type": "SIGNAL_TO",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "control"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00019",
+   "source": "AIC-201",
+   "target": "P-202",
+   "type": "ACTUATES",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00020",
+   "source": "AE-201",
+   "target": "LOOP:A-201",
+   "type": "MEMBER_OF",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "role": "transmitter"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00021",
+   "source": "AIC-201",
+   "target": "LOOP:A-201",
+   "type": "MEMBER_OF",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "role": "controller"
+   },
+   "sheet": "SHEET:PID-201"
+  },
+  {
+   "id": "E00022",
+   "source": "P-202",
+   "target": "LOOP:A-201",
+   "type": "MEMBER_OF",
+   "confidence": 0.9,
+   "derived": false,
+   "attributes": {
+    "role": "final_element"
+   },
+   "sheet": "SHEET:PID-201"
+  }
+ ],
+ "issues": []
+}

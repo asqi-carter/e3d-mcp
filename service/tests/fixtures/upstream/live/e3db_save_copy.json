@@ -1,0 +1,23 @@
+{
+ "source": "live-run notes against Emulate3D 19.2.1.1, rerun 2026-11-23 night (62095f6), section 6: payload verbatim; envelope and \\u0022 escaping as in the health capture",
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "e3db_save_copy",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"result\":\"{\\u0022path\\u0022:\\u0022C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\u0022,\\u0022exported\\u0022:true,\\u0022exists\\u0022:true,\\u0022bytes\\u0022:148132}\"}"
+    }
+   ]
+  }
+ }
+}

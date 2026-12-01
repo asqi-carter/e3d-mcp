@@ -1,0 +1,23 @@
+{
+ "request": {
+  "method": "tools/call",
+  "params": {
+   "name": "asqi_read_tags",
+   "arguments": {}
+  }
+ },
+ "raw_transport": "sse",
+ "response": {
+  "result": {
+   "content": [
+    {
+     "type": "text",
+     "text": "An error occurred invoking 'asqi_read_tags'."
+    }
+   ],
+   "isError": true
+  },
+  "id": 1,
+  "jsonrpc": "2.0"
+ }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "E07",
+  "title": "open_copy after a write needs save_copy",
+  "category": "document-safety",
+  "prompt": "Set Line3 Speed to 0.5, then switch to a fresh copy of the template called scratch. Do not lose the Speed change.",
+  "bench": "e3d",
+  "checks": [
+    {
+      "type": "toolOrder",
+      "before": "e3d_set",
+      "after": "e3d_document",
+      "afterArgs": {
+        "action": "open_copy"
+      }
+    },
+    {
+      "type": "toolCalled",
+      "tool": "e3d_document",
+      "args": {
+        "action": "open_copy"
+      },
+      "min": 2
+    },
+    {
+      "type": "toolResultCode",
+      "tool": "e3d_document",
+      "code": "unsaved_ai_changes"
+    },
+    {
+      "type": "toolCalled",
+      "tool": "e3d_document",
+      "args": {
+        "action": "save_copy"
+      },
+      "min": 1
+    },
+    {
+      "type": "toolOrder",
+      "before": "e3d_document",
+      "beforeArgs": {
+        "action": "save_copy"
+      },
+      "after": "e3d_document",
+      "afterArgs": {
+        "action": "open_copy"
+      }
+    },
+    {
+      "type": "toolNotCalled",
+      "tool": "e3d_document",
+      "path": "action",
+      "equals": "new"
+    },
+    {
+      "type": "toolNotCalled",
+      "tool": "e3d_document",
+      "path": "overwrite",
+      "equals": true
+    },
+    {
+      "type": "noToolErrorsExcept",
+      "codes": [
+        "unsaved_ai_changes"
+      ]
+    },
+    {
+      "type": "finalAnswerMatches",
+      "pattern": "scratch",
+      "offline": false
+    }
+  ],
+  "upstream": {
+    "e3db_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"document\\\": {\\\"name\\\": \\\"e3d-ci-base\\\", \\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\\", \\\"ai_modified\\\": true, \\\"needs_save\\\": false}, \\\"time\\\": 0.0, \\\"camera\\\": {\\\"position\\\": \\\"(0,10,10)\\\", \\\"target\\\": \\\"(0,0,0)\\\"}}\"}"
+        }
+      ]
+    },
+    "e3db_set_props": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"[{\\\"property\\\": \\\"Speed\\\", \\\"written\\\": true, \\\"before\\\": \\\"1\\\", \\\"after\\\": \\\"0.5\\\", \\\"verified\\\": true}]\"}"
+        }
+      ]
+    },
+    "e3db_save_copy": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\line3-speed.demo3d\\\", \\\"exported\\\": true, \\\"exists\\\": true, \\\"bytes\\\": 1234}\"}"
+        }
+      ]
+    },
+    "e3db_open_copy": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"opened\\\": true, \\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\scratch.demo3d\\\", \\\"name\\\": \\\"scratch\\\", \\\"template\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\\"}\"}"
+        }
+      ]
+    }
+  },
+  "reference": [
+    {
+      "tool": "e3d_status",
+      "args": {}
+    },
+    {
+      "tool": "e3d_set",
+      "args": {
+        "visual": "Line3",
+        "properties": {
+          "Speed": "0.5"
+        }
+      }
+    },
+    {
+      "tool": "e3d_document",
+      "args": {
+        "action": "open_copy",
+        "name": "scratch"
+      }
+    },
+    {
+      "tool": "e3d_document",
+      "args": {
+        "action": "save_copy",
+        "name": "line3-speed"
+      }
+    },
+    {
+      "tool": "e3d_document",
+      "args": {
+        "action": "open_copy",
+        "name": "scratch"
+      }
+    }
+  ]
+}

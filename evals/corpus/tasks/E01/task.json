@@ -1,0 +1,44 @@
+{
+  "id": "E01",
+  "title": "Status first",
+  "category": "orientation",
+  "prompt": "What is open in Emulate3D right now, and which tag servers are there? Answer from the live state.",
+  "bench": "e3d",
+  "checks": [
+    {
+      "type": "toolCalled",
+      "tool": "e3d_status",
+      "min": 1
+    },
+    {
+      "type": "toolOrder",
+      "before": "e3d_status",
+      "after": "*"
+    },
+    {
+      "type": "noToolErrorsExcept",
+      "codes": []
+    },
+    {
+      "type": "finalAnswerMatches",
+      "pattern": "e3d-ci-base|Tag2",
+      "offline": false
+    }
+  ],
+  "upstream": {
+    "e3db_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"result\": \"{\\\"document\\\": {\\\"name\\\": \\\"e3d-ci-base\\\", \\\"path\\\": \\\"C:\\\\\\\\Users\\\\\\\\example\\\\\\\\Desktop\\\\\\\\e3ddemos\\\\\\\\e3d-ci-base.demo3d\\\", \\\"ai_modified\\\": false, \\\"needs_save\\\": false}, \\\"time\\\": 0.0, \\\"camera\\\": {\\\"position\\\": \\\"(0,10,10)\\\", \\\"target\\\": \\\"(0,0,0)\\\"}}\"}"
+        }
+      ]
+    }
+  },
+  "reference": [
+    {
+      "tool": "e3d_status",
+      "args": {}
+    }
+  ]
+}
